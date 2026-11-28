@@ -1,0 +1,15 @@
+{
+  "run": "mp10_seed2",
+  "processor_size": 10,
+  "seed": 2,
+  "parameters": 1588739,
+  "steps": 119600,
+  "final_train_loss": 0.04653849011679557,
+  "final_valid_loss": 0.039015569017084945,
+  "train_seconds": 4502.4147786309995,
+  "optimisation_seconds": 4440.268099919002,
+  "steps_per_second": 26.935310505728626,
+  "data_seconds": 16.76421132500002,
+  "peak_train_memory_mb": 469.2021484375,
+  "device": "cuda:0"
+}

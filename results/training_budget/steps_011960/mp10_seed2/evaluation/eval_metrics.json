@@ -1,0 +1,569 @@
+{
+  "run": "mp10_seed2",
+  "processor_size": 10,
+  "test_trajectories": 50,
+  "rollout_steps": 599,
+  "training_window_steps": 299,
+  "one_step_stride": 5,
+  "one_step": {
+    "window": {
+      "rel_l2_velocity": 0.008971406249281992,
+      "rel_l2_velocity_increment": 0.4686545056961015,
+      "rel_l2_pressure": 0.4920042086117649,
+      "rmse_velocity": 0.007444393457522344,
+      "rmse_pressure": 0.09749230461365357
+    },
+    "all": {
+      "rel_l2_velocity": 0.008986359299859468,
+      "rel_l2_velocity_increment": 0.43373928704373393,
+      "rel_l2_pressure": 0.4611520697625621,
+      "rmse_velocity": 0.007271323504179957,
+      "rmse_pressure": 0.09040419567658016
+    }
+  },
+  "rollout_horizons": {
+    "1": {
+      "rel_l2_velocity": {
+        "mean": 0.023979526831184653,
+        "median": 0.024387280473523967,
+        "max": 0.028856930134960254,
+        "n_finite": 50
+      },
+      "rel_l2_pressure": {
+        "mean": 0.691646392692124,
+        "median": 0.6859029979814408,
+        "max": 0.8403399539117203,
+        "n_finite": 50
+      },
+      "rel_l2_vorticity": {
+        "mean": 0.14828296176727926,
+        "median": 0.15022421201758396,
+        "max": 0.18475312898411453,
+        "n_finite": 50
+      },
+      "lagmin_rel_l2_velocity": {
+        "mean": 0.023979526831184653,
+        "median": 0.024387280473523967,
+        "max": 0.028856930134960254,
+        "n_finite": 50
+      },
+      "rmse_velocity": {
+        "mean": 0.03794412139464503,
+        "median": 0.04043961006898668,
+        "max": 0.06540880512022325,
+        "n_finite": 50
+      },
+      "rmse_pressure": {
+        "mean": 0.39118938051426944,
+        "median": 0.38716705032658927,
+        "max": 0.8643982071015482,
+        "n_finite": 50
+      },
+      "persistence_rel_l2_velocity": {
+        "mean": 0.05222179243089195,
+        "median": 0.052511738932955826,
+        "max": 0.05858690878981216,
+        "n_finite": 50
+      },
+      "kinetic_energy_rel_error": {
+        "mean": 0.014371613221200681,
+        "median": 0.01581332085654443,
+        "max": 0.018226707066051007,
+        "n_finite": 50
+      }
+    },
+    "10": {
+      "rel_l2_velocity": {
+        "mean": 0.06796105936629286,
+        "median": 0.06563121463121846,
+        "max": 0.1021262004236124,
+        "n_finite": 50
+      },
+      "rel_l2_pressure": {
+        "mean": 0.4612064173428849,
+        "median": 0.4507599932127417,
+        "max": 0.6703758966682304,
+        "n_finite": 50
+      },
+      "rel_l2_vorticity": {
+        "mean": 0.20418063312322224,
+        "median": 0.2014456668609499,
+        "max": 0.2668848420018001,
+        "n_finite": 50
+      },
+      "lagmin_rel_l2_velocity": {
+        "mean": 0.0646787036012629,
+        "median": 0.06385079670302365,
+        "max": 0.09504186526746973,
+        "n_finite": 50
+      },
+      "rmse_velocity": {
+        "mean": 0.07277405318178287,
+        "median": 0.06313203166375553,
+        "max": 0.17903049761183787,
+        "n_finite": 50
+      },
+      "rmse_pressure": {
+        "mean": 0.11274694833923044,
+        "median": 0.0890740773462051,
+        "max": 0.41157925764952963,
+        "n_finite": 50
+      },
+      "persistence_rel_l2_velocity": {
+        "mean": 0.18173194899229003,
+        "median": 0.1820037948844893,
+        "max": 0.22079782666581937,
+        "n_finite": 50
+      },
+      "kinetic_energy_rel_error": {
+        "mean": 0.032584773418075155,
+        "median": 0.03281014425779378,
+        "max": 0.05272329981358359,
+        "n_finite": 50
+      }
+    },
+    "50": {
+      "rel_l2_velocity": {
+        "mean": 0.1390266483463915,
+        "median": 0.1328918342537439,
+        "max": 0.2462336957810736,
+        "n_finite": 50
+      },
+      "rel_l2_pressure": {
+        "mean": 0.6031048548317163,
+        "median": 0.5553111462955187,
+        "max": 1.0909619752070083,
+        "n_finite": 50
+      },
+      "rel_l2_vorticity": {
+        "mean": 0.27967896104155454,
+        "median": 0.26811437397313,
+        "max": 0.4258670198943109,
+        "n_finite": 50
+      },
+      "lagmin_rel_l2_velocity": {
+        "mean": 0.13233085144924314,
+        "median": 0.12844907023752528,
+        "max": 0.21086100018380832,
+        "n_finite": 50
+      },
+      "rmse_velocity": {
+        "mean": 0.12474177895882409,
+        "median": 0.11097559932440791,
+        "max": 0.3550859033105941,
+        "n_finite": 50
+      },
+      "rmse_pressure": {
+        "mean": 0.13297668501083668,
+        "median": 0.10185794415691063,
+        "max": 0.512105452297777,
+        "n_finite": 50
+      },
+      "persistence_rel_l2_velocity": {
+        "mean": 0.3287529470043449,
+        "median": 0.332480367339052,
+        "max": 0.4140466618353409,
+        "n_finite": 50
+      },
+      "kinetic_energy_rel_error": {
+        "mean": 0.05568410125768558,
+        "median": 0.05488371229250802,
+        "max": 0.1200306817266054,
+        "n_finite": 50
+      }
+    },
+    "100": {
+      "rel_l2_velocity": {
+        "mean": 0.2295712965813427,
+        "median": 0.22271804419642227,
+        "max": 0.34550796052660454,
+        "n_finite": 50
+      },
+      "rel_l2_pressure": {
+        "mean": 0.8392207608001272,
+        "median": 0.8110415142061222,
+        "max": 1.4751588744380755,
+        "n_finite": 50
+      },
+      "rel_l2_vorticity": {
+        "mean": 0.4296957453293372,
+        "median": 0.4200263982765402,
+        "max": 0.5912053994396799,
+        "n_finite": 50
+      },
+      "lagmin_rel_l2_velocity": {
+        "mean": 0.2181948513313332,
+        "median": 0.21551726422364434,
+        "max": 0.33394185275652566,
+        "n_finite": 50
+      },
+      "rmse_velocity": {
+        "mean": 0.2078832792847936,
+        "median": 0.18133516349888462,
+        "max": 0.500648545739658,
+        "n_finite": 50
+      },
+      "rmse_pressure": {
+        "mean": 0.19540014124077523,
+        "median": 0.1563347993318832,
+        "max": 0.6301131852372497,
+        "n_finite": 50
+      },
+      "persistence_rel_l2_velocity": {
+        "mean": 0.3839266532598803,
+        "median": 0.38484792284359143,
+        "max": 0.4897777641677421,
+        "n_finite": 50
+      },
+      "kinetic_energy_rel_error": {
+        "mean": 0.08601678842676237,
+        "median": 0.08530779564486728,
+        "max": 0.22429988133245557,
+        "n_finite": 50
+      }
+    },
+    "200": {
+      "rel_l2_velocity": {
+        "mean": 0.43144286361829187,
+        "median": 0.4106516154665613,
+        "max": 0.710066664746568,
+        "n_finite": 50
+      },
+      "rel_l2_pressure": {
+        "mean": 1.1251565612478052,
+        "median": 0.8546376920775054,
+        "max": 4.327773778816907,
+        "n_finite": 50
+      },
+      "rel_l2_vorticity": {
+        "mean": 0.6923250833119984,
+        "median": 0.6666086301077058,
+        "max": 1.2051779375570177,
+        "n_finite": 50
+      },
+      "lagmin_rel_l2_velocity": {
+        "mean": 0.42648236553174734,
+        "median": 0.3961368175608908,
+        "max": 0.7089805387414828,
+        "n_finite": 50
+      },
+      "rmse_velocity": {
+        "mean": 0.33464622148043177,
+        "median": 0.3050277742670232,
+        "max": 0.7726541042734084,
+        "n_finite": 50
+      },
+      "rmse_pressure": {
+        "mean": 0.22684415079507464,
+        "median": 0.18031898003526753,
+        "max": 0.6976421874528034,
+        "n_finite": 50
+      },
+      "persistence_rel_l2_velocity": {
+        "mean": 0.4089908937833148,
+        "median": 0.4052452118938804,
+        "max": 0.5090825977958483,
+        "n_finite": 50
+      },
+      "kinetic_energy_rel_error": {
+        "mean": 0.2827428758035386,
+        "median": 0.212983656027388,
+        "max": 0.9951700653416966,
+        "n_finite": 50
+      }
+    },
+    "299": {
+      "rel_l2_velocity": {
+        "mean": 0.6917464294215232,
+        "median": 0.5996928272152819,
+        "max": 1.933539276079137,
+        "n_finite": 50
+      },
+      "rel_l2_pressure": {
+        "mean": 2.3539253804243696,
+        "median": 1.1486078038628085,
+        "max": 19.806528777447312,
+        "n_finite": 50
+      },
+      "rel_l2_vorticity": {
+        "mean": 1.0627146461769181,
+        "median": 0.9288496281530272,
+        "max": 2.869280936969295,
+        "n_finite": 50
+      },
+      "lagmin_rel_l2_velocity": {
+        "mean": 0.6861344304472925,
+        "median": 0.5951879611888895,
+        "max": 1.9319544521834595,
+        "n_finite": 50
+      },
+      "rmse_velocity": {
+        "mean": 0.4751694683184282,
+        "median": 0.4580902529457912,
+        "max": 0.8969552307970132,
+        "n_finite": 50
+      },
+      "rmse_pressure": {
+        "mean": 0.2963301481683179,
+        "median": 0.27237231675963036,
+        "max": 0.8226447112961066,
+        "n_finite": 50
+      },
+      "persistence_rel_l2_velocity": {
+        "mean": 0.41060238163964125,
+        "median": 0.40529667591987917,
+        "max": 0.5081329419442637,
+        "n_finite": 50
+      },
+      "kinetic_energy_rel_error": {
+        "mean": 0.7724618593532905,
+        "median": 0.45463658132549867,
+        "max": 5.578152740167753,
+        "n_finite": 50
+      }
+    },
+    "450": {
+      "rel_l2_velocity": {
+        "mean": 1.143815510118393,
+        "median": 1.1027316393720699,
+        "max": 4.426769876392378,
+        "n_finite": 50
+      },
+      "rel_l2_pressure": {
+        "mean": 4.400223891141895,
+        "median": 2.566436509849451,
+        "max": 43.78818004426128,
+        "n_finite": 50
+      },
+      "rel_l2_vorticity": {
+        "mean": 1.8079236066304956,
+        "median": 1.4487979936432076,
+        "max": 6.9020655366584975,
+        "n_finite": 50
+      },
+      "lagmin_rel_l2_velocity": {
+        "mean": 1.1403379908357985,
+        "median": 1.1013746793487722,
+        "max": 4.422800214508708,
+        "n_finite": 50
+      },
+      "rmse_velocity": {
+        "mean": 0.7120294650303681,
+        "median": 0.6854268719211765,
+        "max": 1.15018163814468,
+        "n_finite": 50
+      },
+      "rmse_pressure": {
+        "mean": 0.4320340047366751,
+        "median": 0.4057053553851734,
+        "max": 0.8914390248806638,
+        "n_finite": 50
+      },
+      "persistence_rel_l2_velocity": {
+        "mean": 0.41125974243348706,
+        "median": 0.40604022247873495,
+        "max": 0.5100453099348891,
+        "n_finite": 50
+      },
+      "kinetic_energy_rel_error": {
+        "mean": 2.3898442528697386,
+        "median": 1.2478266638585174,
+        "max": 24.131464794186503,
+        "n_finite": 50
+      }
+    },
+    "599": {
+      "rel_l2_velocity": {
+        "mean": 1.5792781429292726,
+        "median": 1.2784090682971567,
+        "max": 5.536287558633957,
+        "n_finite": 50
+      },
+      "rel_l2_pressure": {
+        "mean": 5.28585334918242,
+        "median": 2.320914998960855,
+        "max": 46.71736989291199,
+        "n_finite": 50
+      },
+      "rel_l2_vorticity": {
+        "mean": 2.1960445550900793,
+        "median": 1.674355806979587,
+        "max": 10.130084371634197,
+        "n_finite": 50
+      },
+      "lagmin_rel_l2_velocity": {
+        "mean": 1.5770894831865672,
+        "median": 1.270705358614387,
+        "max": 5.536287558633957,
+        "n_finite": 50
+      },
+      "rmse_velocity": {
+        "mean": 0.8868667010672076,
+        "median": 0.8470301226248512,
+        "max": 1.5168315227877331,
+        "n_finite": 50
+      },
+      "rmse_pressure": {
+        "mean": 0.4785956996966733,
+        "median": 0.4927338604325403,
+        "max": 0.8505417973808682,
+        "n_finite": 50
+      },
+      "persistence_rel_l2_velocity": {
+        "mean": 0.41153294937174634,
+        "median": 0.4061894710303763,
+        "max": 0.5097724206037301,
+        "n_finite": 50
+      },
+      "kinetic_energy_rel_error": {
+        "mean": 5.29793378070532,
+        "median": 2.9765848107754778,
+        "max": 36.47273114114615,
+        "n_finite": 50
+      }
+    }
+  },
+  "rollout_time_mean": {
+    "window": {
+      "rel_l2_velocity": {
+        "mean": 0.3425077963280952,
+        "median": 0.3273860023388478,
+        "max": 0.5459055863859267,
+        "n_finite": 50
+      },
+      "rel_l2_pressure": {
+        "mean": 1.0713496862238352,
+        "median": 0.8311573838997,
+        "max": 4.421374514928678,
+        "n_finite": 50
+      },
+      "lagmin_rel_l2_velocity": {
+        "mean": 0.3355016718294357,
+        "median": 0.3238241269877709,
+        "max": 0.5449926711559584,
+        "n_finite": 50
+      },
+      "persistence_rel_l2_velocity": {
+        "mean": 0.37164081278900984,
+        "median": 0.3711584151308879,
+        "max": 0.4592940763566628,
+        "n_finite": 50
+      }
+    },
+    "all": {
+      "rel_l2_velocity": {
+        "mean": 0.7380818008264696,
+        "median": 0.6799370073669211,
+        "max": 2.4418191372975695,
+        "n_finite": 50
+      },
+      "rel_l2_pressure": {
+        "mean": 2.627223693167299,
+        "median": 1.6152831177876896,
+        "max": 22.2276201495876,
+        "n_finite": 50
+      },
+      "lagmin_rel_l2_velocity": {
+        "mean": 0.7330302398030314,
+        "median": 0.6751400106637908,
+        "max": 2.4399758992946805,
+        "n_finite": 50
+      },
+      "persistence_rel_l2_velocity": {
+        "mean": 0.39147568526176324,
+        "median": 0.3878629738062949,
+        "max": 0.48419368063568274,
+        "n_finite": 50
+      }
+    }
+  },
+  "trajectories_with_nonfinite_error": 0,
+  "trajectories_with_velocity_error_above_1": 35,
+  "first_step_with_velocity_error_above_1": [
+    null,
+    null,
+    null,
+    386,
+    388,
+    559,
+    null,
+    371,
+    null,
+    392,
+    476,
+    415,
+    null,
+    null,
+    581,
+    428,
+    587,
+    392,
+    407,
+    269,
+    375,
+    null,
+    416,
+    438,
+    295,
+    436,
+    null,
+    275,
+    509,
+    243,
+    360,
+    362,
+    null,
+    354,
+    418,
+    null,
+    280,
+    234,
+    null,
+    254,
+    251,
+    337,
+    318,
+    null,
+    null,
+    null,
+    406,
+    366,
+    548,
+    451
+  ],
+  "rollout_ms_per_step": 15.147942178731096,
+  "evaluation_device": "cuda:0",
+  "shedding_reference_count": 36,
+  "shedding_preserved_counts": {
+    "late_train": 0.0,
+    "extrapolation": 2.0
+  },
+  "checkpoint_sha256": "3c1a36c45982ceeeb1d0a66d83579a8906392a3903a19bc2de80a4566ed30556",
+  "evaluation_seconds": 707.7421357040002,
+  "peak_evaluation_memory_mb": 87.97265625,
+  "environment": {
+    "timestamp_utc": "2026-11-28T04:29:55+00:00",
+    "git_commit": "25cbdf0604e55f21729e7719fe8dd009f217bce7",
+    "git_dirty": false,
+    "device": "cuda:0",
+    "gpu_name": "Tesla T4",
+    "gpu_memory_gb": 14.56,
+    "cuda_version": "13.2",
+    "python_version": "3.13.16",
+    "torch_version": "2.15.0+cu132",
+    "physicsnemo": {
+      "version": "2.3.0a0",
+      "commit": "b45a5c810c741e6b41f8515be24c51121f8fc21f",
+      "url": "https://github.com/NVIDIA/physicsnemo.git",
+      "example": "examples/cfd/vortex_shedding_mgn"
+    },
+    "torch_geometric_version": "2.8.1",
+    "torch_scatter_version": "2.1.2",
+    "tfrecord_version": "1.14.7",
+    "numpy_version": "2.5.5",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "torch_threads": 2,
+    "notebook_version": "adebanjiadelowo/mgn-vortex-budget-t4-seed-2/1"
+  }
+}
