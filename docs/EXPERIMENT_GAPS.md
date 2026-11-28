@@ -2,13 +2,13 @@
 
 The fixed-depth study for gap G1 is specified in the [training-budget protocol](TRAINING_BUDGET.md).
 
-What the reported `local` study cannot answer, and the experiments that would answer it, ordered by expected value per GPU hour. Nothing here has been run. All CUDA throughput figures are projections from the Apple MPS probe (`results/local/probe.json`) and must be replaced by `scripts/probe.py` on the target GPU before a study is started.
+What the reported `local` study cannot answer, and the experiments that would answer it, ordered by expected value per GPU hour. The P1-P5 plans below have not been run. A smaller fixed-depth study for G1 (K = 10, 200 training trajectories, 11,960 / 59,800 / 119,600 updates, 3 seeds) has been run on a Kaggle T4; its results are in [TRAINING_BUDGET.md](TRAINING_BUDGET.md) and [FINAL_SCIENTIFIC_REPORT.md](FINAL_SCIENTIFIC_REPORT.md). The cost columns below are projections from the Apple MPS probe (`results/local/probe.json`); the T4 measurement for K = 10 (37.4 ms per step, 26.7 to 26.9 steps/s) gives a speed-up of about 1.9 over MPS for that depth.
 
 ## 1. Open scientific questions
 
 | # | Question | Why the current study cannot answer it |
 |---|---|---|
-| G1 | Are the poor rollouts caused by under-training or by a capacity or architecture limit? | One budget (11,960 steps, 3.2 % of NVIDIA's optimiser steps) and validation loss still falling at the last evaluation. Depth is varied only at that budget. |
+| G1 | Are the poor rollouts caused by under-training or by a capacity or architecture limit? | One budget (11,960 steps, 3.2 % of NVIDIA's optimiser steps) and validation loss still falling at the last evaluation. Depth is varied only at that budget. **Partly answered at K = 10** by the training-budget study: 10 times more updates on 200 trajectories reduced late-rollout error in 3 of 3 seeds and restored shedding in 3 to 19 of 36 cases, so under-training is a major cause at that depth. Whether depth matters at the larger budget is still open. |
 | G2 | Does the ranking of depths by one-step error (15 < 10 < 5 in every seed) persist with training? | The gaps (0.031 in increment error) are of the size of the seed spread; the order is consistent in 3 of 3 seeds, which is weak evidence. |
 | G3 | Does any depth produce a rollout better than persistence at a realistic budget? | At this budget none does on average after step 78 to 100. |
 | G4 | How much of the seed effect is checkpoint noise? | Each run is evaluated at a single final checkpoint. Validation loss changes by up to 53 % between the last two evaluations (for example 0.053 to 0.077 for mp15_seed1), so the run-to-run spread mixes seed effects and where the last step landed. |
@@ -19,7 +19,7 @@ What the reported `local` study cannot answer, and the experiments that would an
 
 ## 2. Prioritised CUDA plan
 
-Per-step training cost measured on MPS (idle machine): 37.7, 70.7, 104.0 ms for K = 5, 10, 15; rollout 17.5, 30.9, 44.5 ms per step. Projections below use MPS speed as a conservative bound and a speed-up factor `f` for the GPU (`f` is unmeasured; batch-1 graphs of about 2,000 nodes are launch-bound, so `f` may be small, roughly 1 to 4 on a T4). Divide the MPS-equivalent hours by `f`.
+Per-step training cost measured on MPS (idle machine): 37.7, 70.7, 104.0 ms for K = 5, 10, 15; rollout 17.5, 30.9, 44.5 ms per step. Projections below use MPS speed as a conservative bound and a speed-up factor `f` for the GPU (measured on a T4 for K = 10: `f` about 1.9; batch-1 graphs of about 2,000 nodes are launch-bound, so `f` for K = 5 and 15 should be measured with `scripts/probe.py`). Divide the MPS-equivalent hours by `f`.
 
 | Priority | Experiment | Config | Runs | MPS-equivalent hours (train + eval) | Data | Expected value |
 |---|---|---|---|---|---|---|

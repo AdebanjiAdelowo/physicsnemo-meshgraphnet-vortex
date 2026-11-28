@@ -44,8 +44,8 @@ At this budget the study shows a consistent but small one-step gain with depth, 
 | E21 | "The models add energy at every step" | at step 10, 46 % of (run, trajectory) pairs are below the reference energy | INCORRECT as stated; replaced |
 | E22 | Cost linear in depth (MPS probe) | 37.7, 70.7, 104.0 ms per step; increments 33.0 and 33.3 ms per 5 layers | VERIFIED (MPS only) |
 | E23 | `official.yaml` is NVIDIA's training | reproduces the configuration; on one device it takes 8 times as many optimiser steps of batch 1 as NVIDIA's 8-GPU run and ends at a different learning rate | SUPPORTED BUT LIMITED, clarified |
-| E24 | CPU-only `torch_scatter` build works on CUDA | correct by reading the code (sum reduction only); not executed on CUDA | UNVERIFIED |
-| E25 | Kaggle launcher and `full` / `official` studies | statically tested only | UNVERIFIED (as the README states) |
+| E24 | CPU-only `torch_scatter` build works on CUDA | sum aggregation checked on a Tesla T4 (PyTorch 2.15.0+cu132, `torch_scatter` 2.1.2) by the training-budget notebook, which then trained and evaluated 9 checkpoints | VERIFIED (T4) |
+| E25 | Kaggle launchers and `full` / `official` studies | `kaggle/training_budget.ipynb` executed on a T4 (probe, seed 0, follow-up, seed 2); `kaggle/run_cuda.ipynb`, `full` and `official` statically tested only | VERIFIED for the training-budget notebook; UNVERIFIED for the rest |
 | E26 | Velocity in m/s | the files do not state units | UNVERIFIED (minor) |
 | E27 | No detectable depth effect on the long-horizon dynamics at this budget (not evidence of no effect) | 63 metrics x (slope + 3 paired differences): 10 of 252 intervals exclude zero, 5 of them one-step effects; the rest at the chance rate (LONG_HORIZON_DIAGNOSTICS.md section 4) | SUPPORTED BUT LIMITED (3 seeds) |
 | E28 | Pressure-error step near step 327 | reference pressure of test trajectory 7 jumps 12 % in norm between time levels 326 and 327 with smooth velocity; a data feature | VERIFIED |
@@ -97,7 +97,7 @@ The stored results, figures and metric code are unchanged. No historical result 
 | Outputs | per-step curves for every run and trajectory tracked in git; checkpoints and data not tracked (sizes: about 1.2 GB of data) |
 | Re-execution | the whole local study is about 1.1 hours of idle-machine MPS time per seed (probe projection: 0.81 h training, 0.28 h evaluation); the audit's checks run from tracked files except the independent rollout (needs data and checkpoints) |
 
-Overall: **high** for the reported reduced study. The CUDA studies have not been executed.
+Overall: **high** for the reported reduced study. Of the CUDA studies, only the training-budget study has been executed (see [RELEASE_AUDIT.md](RELEASE_AUDIT.md)); `full` and `official` have not.
 
 ## 7. Defensible statements for a CV or application
 
