@@ -99,17 +99,19 @@ The stored results, figures and metric code are unchanged. No historical result 
 
 Overall: **high** for the reported reduced study. Of the CUDA studies, only the training-budget study has been executed (see [RELEASE_AUDIT.md](RELEASE_AUDIT.md)); `full` and `official` have not.
 
-## 7. Defensible statements for a CV or application
+## 7. Claims supported by the evidence
 
-Supported by the evidence above:
+For the reduced depth study:
 
-- "Designed and ran a controlled study of message-passing depth (5, 10, 15 layers, 3 seeds each) in NVIDIA PhysicsNeMo's MeshGraphNet on the DeepMind cylinder-flow dataset, at a fixed reduced budget of 11,960 gradient steps per model, with paired seeds, matched data and full provenance."
-- "Built an evaluation of autoregressive rollouts beyond the upstream example: area-weighted relative errors, a persistence baseline, lag-minimised (phase-aligned) error, kinetic-energy and vorticity diagnostics, and a test that matches NVIDIA's rollout to 1e-5."
-- "Found that at this budget depth improves one-step accuracy consistently but gives no detectable improvement in 600-step rollout accuracy; all models fall behind a persistence baseline after about 80 to 100 steps, with error dominated by loss of vortex shedding and energy drift rather than phase error."
-- "Verified the results independently: aggregates recomputed from per-step curves, and rollouts reproduced from checkpoints on a second backend (CPU vs Apple MPS) to about 1e-7."
-- "Showed with spectral, phase and wake diagnostics of all nine models that none preserves vortex shedding beyond about 100 steps at this budget (shedding amplitude below half the reference by step 53, median), with no detectable effect of depth on any long-horizon quantity."
+- A controlled study of message-passing depth (5, 10, 15 steps, 3 seeds each) in NVIDIA PhysicsNeMo's MeshGraphNet on the DeepMind cylinder-flow dataset was run at a fixed reduced budget of 11,960 gradient steps per model, with paired seeds, matched data and full provenance.
+- The rollout evaluation goes beyond the upstream example: area-weighted relative errors, a persistence baseline, lag-minimised (phase-aligned) error, kinetic-energy and vorticity diagnostics, and a test that matches NVIDIA's rollout to 1e-5.
+- At this budget depth improves one-step accuracy consistently but gives no detectable improvement in 600-step rollout accuracy; all models fall behind a persistence baseline after about 80 to 100 steps, with error dominated by loss of vortex shedding and energy drift rather than phase error.
+- The results were verified independently: aggregates recomputed from per-step curves, and rollouts reproduced from checkpoints on a second backend (CPU vs Apple MPS) to about 1e-7.
+- Spectral, phase and wake diagnostics of all nine models show that none preserves vortex shedding beyond about 100 steps at this budget (shedding amplitude below half the reference by step 53, median), with no detectable effect of depth on any long-horizon quantity.
 
-Not supported, and to be avoided:
+Claims for the training-budget study are stated, with their limits, in the [final scientific report](FINAL_SCIENTIFIC_REPORT.md).
+
+Not supported:
 
 - Any statement that the models reproduce vortex shedding, predict accurate long rollouts, or match NVIDIA's or DeepMind's accuracy.
 - Any claim of a statistically significant depth effect, or of an optimal depth.

@@ -162,8 +162,8 @@ These observations apply to seed 0 and the chosen 50 trajectories.
 
 The [numerical outputs](../results/training_budget/) include per-trajectory
 frequency and amplitude diagnostics, rollout curves, training histories,
-dataset hashes and checkpoint checksums. The weights and training states
-are available in the [Kaggle notebook output](https://www.kaggle.com/code/adebanjiadelowo/mgn-vortex-budget-t4-seed-0/output).
+dataset hashes and checkpoint checksums. The weights and training states are not
+tracked; see [Checkpoint availability](#checkpoint-availability).
 
 
 ### Two-seed comparison
@@ -200,7 +200,6 @@ evaluations, excluding setup.
 
 ![Seed-1 relative velocity error and persistence](../figures/training_budget_seed1_velocity.png)
 
-See the [follow-up notebook outputs](https://www.kaggle.com/code/adebanjiadelowo/mgn-vortex-budget-t4-followup/output).
 
 ### Seed 2
 
@@ -228,7 +227,7 @@ seeds 0 and 1. The only recorded environment difference is NumPy 2.5.5 instead o
 
 The seed-2 snapshot at 59,800 updates falls on a transient rise of the validation
 loss (0.053 at 47,840, 0.137 at 59,800, 0.048 at 71,760). Its rollouts are the least
-accurate of the nine checkpoints after step 100. See the [seed-2 notebook outputs](https://www.kaggle.com/code/adebanjiadelowo/mgn-vortex-budget-t4-seed-2/output).
+accurate of the nine checkpoints after step 100.
 
 ### Three-seed comparison
 
@@ -263,6 +262,20 @@ seed 2 (1.01, deficit on 27 of 50). Three seeds give 10 distinct seed resamples,
 the bootstrap intervals in the analysis are descriptive and no significance test is
 reported. See the [final scientific report](FINAL_SCIENTIFIC_REPORT.md) for the
 interpretation and the [figures](../figures/) `budget_*.png`.
+
+### Checkpoint availability
+
+The nine model snapshots and the training state at 119,600 updates of each seed are
+listed with their sizes and SHA-256 in
+[checkpoint_manifest.json](../results/training_budget/checkpoint_manifest.json). They are
+not tracked in Git. They are attached to the [v1.0.0 release](https://github.com/AdebanjiAdelowo/physicsnemo-meshgraphnet-vortex/releases/tag/v1.0.0) as
+`mp10_seed<S>_steps_<N>_budget_weights.pt` and
+`mp10_seed<S>_training_state_step_119600.pt`, with a `SHA256SUMS` file. To use a snapshot,
+place it as `runs/training_budget/steps_<N>/mp10_seed<S>/budget_weights.pt` next to the
+tracked `node_stats.json` and `edge_stats.json` of the same directory under
+`results/training_budget`. Copies are also kept in the private outputs of the Kaggle
+notebooks (which hold the intermediate training states every 5,980 updates) and in an
+off-machine backup by the author. Check any copy against the manifest before use.
 
 ### Rollout errors by horizon
 

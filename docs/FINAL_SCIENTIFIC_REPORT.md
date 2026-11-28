@@ -232,7 +232,8 @@ initial velocity fixed):
 ![Paired per-trajectory differences](../figures/budget_paired_trajectories.png)
 
 **11,960 → 119,600.** All three seeds improved on every metric above. Late-rollout
-velocity error fell by 0.94 to 1.35 per seed (relative −82 % on average), and it fell
+velocity error fell by 0.94 to 1.35 per seed (79 %, 85 % and 83 % for seeds 0, 1, 2;
+the seed-mean error fell by 82 %, from 1.46 to 0.26), and it fell
 on 50 of 50 trajectories in every seed. The hierarchical bootstrap of the seed-mean
 change is −1.20 [−1.44, −0.95]. The change at step 599 is −1.74 [−2.11, −1.36].
 
@@ -318,10 +319,11 @@ its 47,840 spike, and it is the best of seed 0's three in rollout error and ener
 Seed 1's shedding count drops from 13 to 3 between 59,800 and 119,600 while its
 validation loss and velocity errors improve. Better pointwise error with damped
 oscillation is consistent with the network learning a smoother, more dissipative
-update. This is an association across six checkpoints of a noisy optimisation
-trajectory (batch size 1, learning rate at least 0.9 of its initial value). The study
-cannot establish its cause: it has one snapshot per cutoff and no intervention such as
-checkpoint averaging or a decaying schedule.
+update. These are associations across six checkpoints. The study cannot establish
+their cause: it has one snapshot per cutoff and no intervention such as checkpoint
+averaging, a different batch size or a decaying schedule, so it cannot say whether
+the validation-loss fluctuations come from optimisation noise, the validation
+estimate itself or something else.
 
 **Energy deficit at the extended budget.** In seeds 0 and 1 the 119,600 checkpoints end
 with mean energy ratios of 0.69 and 0.71, with a deficit on 47 and 50 of 50 trajectories.
@@ -441,7 +443,7 @@ seed mean. The intermediate budget costs half as much and gives no reliable gain
 | Statistics | `scripts/budget_analysis.py` → `budget_analysis.{json,md}` |
 | Figures | `scripts/plot_budget_study.py` → `figures/budget_*.png` |
 | Tests | `tests/test_budget_results.py`, `tests/test_budget_analysis.py` (recompute the principal metrics from the stored curves; offline, no GPU) |
-| Weights and training states | Kaggle notebook outputs ([seed 0](https://www.kaggle.com/code/adebanjiadelowo/mgn-vortex-budget-t4-seed-0/output), [follow-up with seed 1](https://www.kaggle.com/code/adebanjiadelowo/mgn-vortex-budget-t4-followup/output), [seed 2](https://www.kaggle.com/code/adebanjiadelowo/mgn-vortex-budget-t4-seed-2/output)); not tracked in Git |
+| Weights and training states | assets of the [v1.0.0 release](https://github.com/AdebanjiAdelowo/physicsnemo-meshgraphnet-vortex/releases/tag/v1.0.0), not tracked in Git; hashes in [`checkpoint_manifest.json`](../results/training_budget/checkpoint_manifest.json), availability in [TRAINING_BUDGET.md](TRAINING_BUDGET.md#checkpoint-availability) |
 
 Checkpoint SHA-256 (prefixes; full hashes in each `evaluation/eval_metrics.json`):
 
@@ -477,10 +479,11 @@ The ten research questions, with the evidence status of each answer.
 | 9 | Which depth is optimal? | Not determined. Depth was varied only at 11,960 updates, where no depth gave usable rollouts. No optimal depth is claimed. | Unresolved |
 | 10 | What does it cost and what limits the conclusions? | About 80 T4-minutes of training and 36 minutes of evaluation per seed. Limits in Section 14. | Answered |
 
-In short, at fixed depth the main reason for the depth study's failed rollouts was
-under-training. Ten times more updates turned unusable rollouts into ones that track
-the reference for 599 steps in most cases. Rollout quality at a given budget is
-sensitive to where the snapshot falls on a noisy optimisation trajectory. One-step
+In short, at K = 10 insufficient training was a major limitation: ten times more
+updates turned unusable rollouts into ones that track the reference for 599 steps in
+most cases. This does not rule out depth as a bottleneck at longer training; depth was
+not varied at the larger budget. Rollout quality at a given budget varied with the
+snapshot, in step with fluctuations of the validation loss. One-step
 validation loss is not enough to choose among trained checkpoints.
 
 ## 17. Future work
