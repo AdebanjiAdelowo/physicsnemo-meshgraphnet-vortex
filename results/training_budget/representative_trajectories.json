@@ -1,0 +1,29 @@
+{
+  "rule": "per seed at 119,600 updates: shedding-reference trajectory, preserved or lost over steps 300-599, with mean velocity error over steps 300-599 closest to its group median (ties: lower index)",
+  "selection": {
+    "seed0_preserved": {
+      "trajectory": 2,
+      "E_u_mean_300_599": 0.3096967796203808
+    },
+    "seed0_lost": {
+      "trajectory": 15,
+      "E_u_mean_300_599": 0.27958638984131995
+    },
+    "seed1_preserved": {
+      "trajectory": 13,
+      "E_u_mean_300_599": 0.1794263981620694
+    },
+    "seed1_lost": {
+      "trajectory": 10,
+      "E_u_mean_300_599": 0.20468989686892777
+    },
+    "seed2_preserved": {
+      "trajectory": 2,
+      "E_u_mean_300_599": 0.22030932411895957
+    },
+    "seed2_lost": {
+      "trajectory": 11,
+      "E_u_mean_300_599": 0.1358622786000806
+    }
+  }
+}
