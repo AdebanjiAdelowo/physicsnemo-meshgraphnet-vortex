@@ -1,0 +1,10 @@
+{
+  "stage": "followup",
+  "seed": 2,
+  "estimated_hours": 2.0822618960705297,
+  "available_hours": 2.408131971491708,
+  "train_exit_code": 0,
+  "evaluate_119600_exit_code": 0,
+  "evaluate_11960_exit_code": 0,
+  "evaluate_59800_exit_code": 0
+}

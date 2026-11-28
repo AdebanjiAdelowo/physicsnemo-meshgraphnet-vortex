@@ -6,9 +6,37 @@ A parameter study built on the MeshGraphNet vortex-shedding example of [NVIDIA P
 
 ## Experimental scope
 
-The reported experiment compares nine models: three processor depths and three seeds, each trained for 11,960 gradient steps on Apple MPS. This fixed-budget reduced study uses 0.4 % of the sample presentations in NVIDIA's configuration. All figures and metrics below describe this experiment.
+The reported experiment compares nine models: three processor depths and three seeds, each trained for 11,960 gradient steps on Apple MPS. This fixed-budget reduced study uses 0.4 % of the sample presentations in NVIDIA's configuration. The Results section describes this experiment. A second, separate experiment, the matched training-budget study below, holds the depth fixed and varies the number of updates.
 
-The repository also provides a 38-step pipeline check (`configs/smoke.yaml`), a single-GPU study with 119,600 gradient steps per model (`configs/full.yaml`), and NVIDIA's settings with 2,990,000 sample presentations (`configs/official.yaml`). CUDA throughput and accuracy have not been measured.
+The repository also provides a 38-step pipeline check (`configs/smoke.yaml`), a single-GPU study with 119,600 gradient steps per model (`configs/full.yaml`), and NVIDIA's settings with 2,990,000 sample presentations (`configs/official.yaml`).
+
+### Matched training budgets
+
+The [training-budget study](docs/TRAINING_BUDGET.md) asks whether additional
+optimiser updates improve rollout accuracy and wake fidelity at fixed depth $K=10$
+and latent width 128. For each of seeds 0, 1 and 2, one continuous training run on
+200 trajectories saves immutable checkpoints at 11,960, 59,800 and 119,600 updates
+with the upstream optimiser, learning-rate schedule, noise and normalisation. All
+nine checkpoints are evaluated on the same 50 test trajectories with 599-step
+rollouts, a velocity persistence baseline and the frequency and amplitude criteria
+for vortex shedding. Training ran on one Tesla T4 at 26.7 to 26.9 updates per second.
+
+| Updates | Mean velocity error, steps 300–599 | Velocity error, step 599 (persistence 0.412) | Shedding preserved, steps 300–599, of 36 | Kinetic-energy ratio, step 599 |
+|---:|---|---|---|---|
+| 11,960 | 1.46 ± 0.30 [1.71, 1.54, 1.13] | 2.05 ± 0.40 | 0, 0, 2 | 8.8 ± 2.6 |
+| 59,800 | 1.35 ± 1.79 [0.21, 0.43, 3.41] | 2.25 ± 3.27 | 10, 13, 2 | 13.9 ± 21.4 |
+| 119,600 | 0.26 ± 0.09 [0.37, 0.23, 0.19] | 0.31 ± 0.13 | 19, 3, 18 | 0.80 ± 0.18 |
+
+Mean ± standard deviation over seeds, individual seeds in brackets or listed in
+seed order. From 11,960 to 119,600 updates, late-rollout error fell on all 50 test
+trajectories in each of the three seeds. At step 599 the mean error is below
+persistence for seeds 1 and 2 (0.26 and 0.21) and above it for seed 0 (0.45). The intermediate checkpoint is not reliable: it is the best of the
+three for seed 0 and the worst for seed 2, whose 59,800-update snapshot falls on a
+transient rise of the validation loss. Shedding preservation at 119,600 updates
+varies strongly between seeds. With three seeds these are descriptive results. The
+[final scientific report](docs/FINAL_SCIENTIFIC_REPORT.md) gives the full analysis.
+
+![Late-rollout velocity error against training budget](figures/budget_late_rollout.png)
 
 ## Physical problem
 
@@ -267,8 +295,9 @@ MeshGraphNet from PhysicsNeMo runs on Apple MPS without changes, including the `
 
 - The reported study is small. Each model is trained for 11,960 gradient steps on 40 trajectories, 0.4 % of the upstream budget, and evaluated on 10 test trajectories. The conclusions describe this regime. Whether the ranking of depths holds at 119,600 or 2,990,000 steps is not known; MeshGraphNet results in the literature rely on millions of steps.
 - Models are compared at equal gradient steps. A comparison at equal training time would favour the shallower models further.
-- NVIDIA's configuration (`configs/official.yaml`) and the single-GPU study (`configs/full.yaml`) have not been run. The Kaggle launcher has been checked statically (`tests/test_notebook.py`) but has not been executed on a CUDA machine, including its source build of `torch_scatter`.
-- The cost figures are for Apple MPS and batch size 1. They show the trend with depth and do not predict CUDA throughput.
+- NVIDIA's configuration (`configs/official.yaml`) and the single-GPU depth study (`configs/full.yaml`) have not been run. `kaggle/run_cuda.ipynb` has been checked statically (`tests/test_notebook.py`) only. `kaggle/training_budget.ipynb` has been executed on a Tesla T4, including its CUDA check of `torch_scatter` sum aggregation.
+- The cost figures of the depth study are for Apple MPS and batch size 1. They show the trend with depth and do not predict CUDA throughput. On a T4, $K=10$ trains at 37 ms per update, about 1.9 times faster than on MPS.
+- The training-budget study uses one depth, three seeds and one learning-rate schedule. More updates also mean more learning-rate decay, so the budget effect is not separated from the schedule. It does not say whether depth matters at the larger budget.
 - The test trajectories are the first of the test file, and the time window is the first 600 steps from the initial condition, which includes the transient in which the wake develops.
 - Only the processor depth was varied. Hidden size, noise level, learning rate and training-set size were held fixed, and interactions between them and depth were not studied.
 - The properties of the upstream dataset class listed above (noise drawn once, statistics computed after the noise) were kept, so that the models are trained by NVIDIA's pipeline. Their effect on the results was not measured.
@@ -282,7 +311,7 @@ An independent audit of the implementation, the data handling, the metrics and t
 ## Possible extensions
 
 - Run `configs/full.yaml` on a CUDA GPU and compare the depth ranking with the reduced study.
-- Vary the training budget at fixed depth to separate under-training from a capacity limit.
+- Repeat the training-budget comparison at $K=5$ and $K=15$ to see whether a depth effect appears once the models are trained longer.
 - Resample the training noise every epoch and measure the effect on rollout stability.
 - Add multi-step (unrolled) training losses and compare the error accumulation.
 
@@ -293,13 +322,16 @@ configs/            official.yaml (upstream settings), smoke.yaml, local.yaml, f
 src/mgn_vortex/     config, data access, model construction, training engine, rollout,
                     metrics, mesh operators, evaluation, study loop, plotting, run metadata
 scripts/            download_data.py, train.py, evaluate.py, plot_results.py, probe.py, results.py,
-                    long_horizon.py and long_horizon_analysis.py (wake and spectral diagnostics)
+                    long_horizon.py and long_horizon_analysis.py (wake and spectral diagnostics),
+                    training_budget.py, validation_rollout.py, budget_analysis.py and
+                    plot_budget_study.py (training-budget study)
 tests/              unit and pipeline tests on a synthetic dataset in the upstream file format,
                     and consistency tests of the published results
 audit/              independent checks of the data, the stored metrics and the rollout
-docs/               scientific audit, upstream comparison, rollout verification, long-horizon
-                    diagnostics, experiment gaps
-kaggle/             run_cuda.ipynb, launcher for a CUDA session
+docs/               final scientific report, training-budget protocol, scientific audit,
+                    upstream comparison, rollout verification, long-horizon diagnostics,
+                    experiment gaps
+kaggle/             run_cuda.ipynb (CUDA depth study) and training_budget.ipynb (training-budget study)
 results/            tracked summaries, metrics, histories and error curves of the studies
 figures/            figures of the README
 ```
@@ -317,7 +349,7 @@ pip install -r requirements.txt
 
 `requirements-lock.txt` lists the exact package versions of the environment that trained and evaluated the reported study.
 
-The CPU-only build of `torch_scatter` is sufficient on CUDA and MPS, because MeshGraphNet uses its sum aggregation, which is implemented with `torch.scatter_add_`. This was verified on CPU and Apple MPS (macOS arm64, PyTorch 2.13.0, `torch_geometric` 2.8, `torch_scatter` 2.1.2), where the forward pass on MPS agrees with CPU to $5\times10^{-7}$.
+The CPU-only build of `torch_scatter` is sufficient on CUDA and MPS, because MeshGraphNet uses its sum aggregation, which is implemented with `torch.scatter_add_`. This was verified on CPU and Apple MPS (macOS arm64, PyTorch 2.13.0, `torch_geometric` 2.8, `torch_scatter` 2.1.2), where the forward pass on MPS agrees with CPU to $5\times10^{-7}$, and on a Tesla T4 (PyTorch 2.15.0+cu132, `torch_scatter` 2.1.2), where CPU reruns of stored CUDA test rollouts agree to $3.2\times10^{-6}$.
 
 ## Reproducing the experiments
 
@@ -352,7 +384,7 @@ It exits with code 3 if the projection exceeds the budget and never changes the 
 
 `kaggle/run_cuda.ipynb` checks out one commit by its full SHA, verifies `HEAD` and a clean tree, prints the GPU and all package versions, runs the tests, downloads 200, 10 and 50 trajectories (3.5 GB), runs the smoke study on CUDA and then the probe. The study starts only if `RUN_FULL = True` and the projection fits the remaining session budget; otherwise the notebook stops and reports the numbers without reducing epochs, seeds, data or model sizes. `RUN_OFFICIAL` controls NVIDIA's configuration separately and is off by default.
 
-Kaggle runtime has not been measured. Apple MPS timings do not establish T4 or P100 throughput. The launcher measures throughput and memory on the assigned GPU, projects the complete study duration, and checks the session budget before training.
+The separate fixed-depth study reports [measured single-T4 costs](docs/TRAINING_BUDGET.md#single-t4-benchmark). The launcher measures throughput and memory on the assigned GPU, projects the complete study duration, and checks the session budget before training.
 
 After a CUDA run, the downloaded archive is integrated with
 
@@ -376,7 +408,7 @@ The tests write a small synthetic dataset in the format of the DeepMind files an
 
 - **NVIDIA PhysicsNeMo**, Apache-2.0, <https://github.com/NVIDIA/physicsnemo>. The model, dataset class and training example are NVIDIA's work. Example `examples/cfd/vortex_shedding_mgn` at commit `b45a5c810c741e6b41f8515be24c51121f8fc21f`. Adapted files and changes are listed in [What this repository changes](#what-this-repository-changes) and in [NOTICE](NOTICE).
 - **MeshGraphNet and the `cylinder_flow` dataset**: T. Pfaff, M. Fortunato, A. Sanchez-Gonzalez, P. W. Battaglia, *Learning Mesh-Based Simulation with Graph Networks*, ICLR 2021, <https://arxiv.org/abs/2010.03409>.
-- The contribution of this repository is the controlled depth study, the evaluation and diagnostics, the reproducibility tooling and the interpretation.
+- The contribution of this repository is the controlled depth study, the matched training-budget study, the evaluation and diagnostics, the reproducibility tooling and the interpretation. MeshGraphNet itself is not original to this repository.
 
 ## License
 

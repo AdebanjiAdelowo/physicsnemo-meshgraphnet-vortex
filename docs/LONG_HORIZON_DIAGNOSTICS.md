@@ -185,7 +185,7 @@ Priority P1 of `EXPERIMENT_GAPS.md`, updated with the diagnostics above.
 
 **Required code change.** `engine.load_trained_model` loads the latest checkpoint; evaluating the per-epoch checkpoints needs an `epoch` argument passed to `load_checkpoint` (not made here; the `local` study has one checkpoint per run). `scripts/long_horizon.py` should then take that argument and write to a per-checkpoint directory.
 
-**Resources** (MPS-equivalent; CUDA speed-up f unmeasured, roughly 1 to 4 for these launch-bound batch-1 graphs; replace with `scripts/probe.py` on the target GPU before starting):
+**Resources** (MPS-equivalent; the T4 speed-up measured for K = 10 is f about 1.9, see [TRAINING_BUDGET.md](TRAINING_BUDGET.md#single-t4-benchmark); measure K = 5 and 15 with `scripts/probe.py` on the target GPU before starting):
 
 | Item | Estimate |
 |---|---|

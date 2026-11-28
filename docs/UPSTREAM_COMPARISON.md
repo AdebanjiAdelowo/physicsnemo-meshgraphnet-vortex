@@ -77,5 +77,5 @@ Both pipelines compute the increment statistics on noisy targets, so the noise-d
 
 ## 6. Points that could not be verified here
 
-- CUDA behaviour of the repository, including the CPU-only `torch_scatter` build on a CUDA machine. The argument that only the sum reduction is used is correct for this model (`physicsnemo/nn/module/gnn_layers/utils.py` calls `torch_scatter.scatter(..., reduce=aggregation)` with `aggregation="sum"`), but it was not executed on CUDA. **UNVERIFIED**.
+- CUDA behaviour of the repository, including the CPU-only `torch_scatter` build on a CUDA machine. The argument that only the sum reduction is used is correct for this model (`physicsnemo/nn/module/gnn_layers/utils.py` calls `torch_scatter.scatter(..., reduce=aggregation)` with `aggregation="sum"`), and it has since been executed on a Tesla T4 by `kaggle/training_budget.ipynb` (PyTorch 2.15.0+cu132, `torch_scatter` 2.1.2), which checks CUDA sum aggregation before training. **VERIFIED on T4** for this model.
 - Units. The files give `dt = 0.01` but no units for velocity or pressure, so "m/s" in the README is an assumption about the COMSOL export. **UNVERIFIED** (minor).
