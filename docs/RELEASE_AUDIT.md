@@ -1,4 +1,4 @@
-# Release audit (v1.0.0 candidate)
+# Release audit (v1.0.0)
 
 Audit of the repository state that completes the depth study and the matched
 training-budget study. It complements the [scientific audit](SCIENTIFIC_AUDIT.md) of the
@@ -8,7 +8,7 @@ depth study and the [final scientific report](FINAL_SCIENTIFIC_REPORT.md).
 
 | # | Check | Method | Result |
 |---|---|---|---|
-| A1 | Test suite | `python -m pytest -q` on macOS arm64, CPU, offline | 89 passed, 3 skipped (upstream-comparison tests need `PHYSICSNEMO_UPSTREAM`) |
+| A1 | Test suite | `PHYSICSNEMO_UPSTREAM=<checkout at b45a5c8> python -m pytest -q` on macOS arm64, CPU, offline ([output](../results/training_budget/verification/pytest_upstream.txt)) | 91 passed, 1 skipped (the Linux-only worker start method, exercised on Kaggle) |
 | A2 | Dataset manifest | SHA-256 of `train`, `valid`, `test` split files in every `training_provenance.json` compared across all nine checkpoints | identical for seeds 0, 1, 2 |
 | A3 | Local validation file | SHA-256 of `data/cylinder_flow/valid.tfrecord` against the manifest before every validation rollout | matches |
 | A4 | Checkpoint integrity | SHA-256 of each `budget_weights.pt` against `checkpoint_sha256` in its `eval_metrics.json` | 9 of 9 match |
@@ -18,14 +18,16 @@ depth study and the [final scientific report](FINAL_SCIENTIFIC_REPORT.md).
 | A8 | Evaluation completeness | 3 seeds × 3 cutoffs × 50 trajectories × 599 steps | 9 evaluations, 450 rollouts, 0 non-finite |
 | A9 | Same test trajectories | persistence curves: bitwise equal within a seed, max difference across seeds $7\times10^{-9}$ (float32 denormalisation with seed-specific statistics) | consistent |
 | A10 | Independent recomputation | `tests/test_budget_analysis.py` recomputes window means, step-599 errors, horizons, energy ratios, persistence counts and shedding counts from the stored curves and wake metrics; `tests/test_budget_results.py` cross-checks the per-seed comparison files | pass |
-| A11 | Second-backend reproduction | `scripts/validation_rollout.py --verify-test 2` re-runs two test trajectories per checkpoint on the CPU and compares with the stored CUDA curves | 9 of 9 checkpoints agree to at most $3.2\times10^{-6}$ |
+| A11 | Second-backend reproduction | `scripts/validation_rollout.py --verify-test 2` re-runs two test trajectories per checkpoint on the CPU and compares with the stored CUDA curves | 9 of 9 checkpoints agree to at most $3.2\times10^{-6}$; regenerated for this release without retraining ([logs and summary](../results/training_budget/verification/)): the tracked validation curves are reproduced exactly and shedding and non-finite counts are identical (`audit/verify_budget_rollouts.py`) |
 | A12 | Aggregation | seed mean, SD, median and paired counts recomputed in tests; bootstrap deterministic (generator seed 20261128) and checked on synthetic data | pass |
 | A13 | Figure reproducibility | `scripts/plot_budget_study.py --out figures` regenerates all `budget_*.png` from tracked results; representative trajectories chosen by a documented rule | regenerated for this release |
-| A14 | GPU budget | Kaggle quota after the seed-2 session | 2.06 h used of the 3 h allowance; 27.94 h of the weekly quota left |
+| A14 | GPU budget | Kaggle quota after the seed-2 session | 2.06 h used of the 3 h allowance; 27.94 h of the weekly quota left; no GPU use after the seed-2 session |
 | A15 | Dependencies | `requirements-lock.txt` (local, from `uv pip freeze`) against the local environment; Kaggle environment files under `results/training_budget/*environment.txt` | local environment matches the lockfile |
-| A16 | Checkpoint availability | weights and final training states in the Kaggle notebook outputs and locally under `runs/` (gitignored) | available; recovery by `kaggle kernels output <notebook> -p <dir>` |
+| A16 | Checkpoint availability | 9 snapshots and 3 final training states hashed into `results/training_budget/checkpoint_manifest.json`; attached to the v1.0.0 GitHub release, and present in the private Kaggle notebook outputs, the local `runs/` (gitignored) and an off-machine backup, all verified against the manifest | available |
 | A17 | Secrets and restricted data | search of tracked and new files for keys and tokens; no dataset records tracked | none found |
 | A18 | Documentation consistency | outdated statements on CUDA verification, throughput, completed budgets and pending experiments updated in README, TRAINING_BUDGET, EXPERIMENT_GAPS, SCIENTIFIC_AUDIT, UPSTREAM_COMPARISON and LONG_HORIZON_DIAGNOSTICS | done |
+| A19 | Links | all relative links and anchors in the Markdown files resolved; external links checked | none broken |
+| A20 | Public content | CV, interview and portfolio material removed from the repository | none tracked |
 
 Not verified: `configs/full.yaml` and `configs/official.yaml` were never run;
 `kaggle/run_cuda.ipynb` is tested statically only. Bitwise reproducibility of CUDA
@@ -33,7 +35,7 @@ training is not claimed.
 
 ## 2. Evaluation of the project
 
-**Classification: Strong with Qualifications.**
+**Classification: Strong to Discuss with Qualifications.**
 
 Strengths: two controlled, pre-specified experiments with paired designs; hash-verified
 data and checkpoints; every reported number regenerated by scripts and checked by tests;
@@ -44,76 +46,9 @@ Qualifications: three seeds and one depth in the budget study; descriptive inter
 only; a training regime far below NVIDIA's reference; the depth question at longer
 training remains open; shedding recovery varies strongly by seed.
 
-## 3. Portfolio materials
+## 3. Upstream and original work
 
-This section is for the author's own use, for example a CV or interview. It is not
-part of the scientific record.
-
-**One-line CV description.** Controlled study of NVIDIA PhysicsNeMo's MeshGraphNet
-surrogate for vortex shedding: message-passing depth and matched-data training budget,
-with seed-paired statistics, wake-physics diagnostics and hash-verified reproducibility.
-
-**Three CV bullets.**
-
-- Designed and ran two controlled experiments on a graph-neural-network CFD surrogate
-  (18 trained checkpoints, Apple MPS and a Tesla T4). Showed that 10 times more updates
-  cut late-rollout error by 82 % in all three seeds, while one-step validation loss
-  misranked trained checkpoints.
-- Built vortex-shedding diagnostics (probe spectra, amplitude envelopes, phase, kinetic-
-  energy drift, wake profiles) and seed-paired hierarchical-bootstrap statistics. These
-  separate pointwise accuracy from physical fidelity over 599-step rollouts.
-- Engineered a reproducible pipeline around upstream PhysicsNeMo: pinned commits,
-  SHA-256 data and checkpoint manifests, immutable checkpoints, resumable atomic
-  training state, budget-guarded Kaggle runs and 89 offline tests that recompute every
-  published number.
-
-**GitHub description.** Controlled depth and training-budget study of NVIDIA
-PhysicsNeMo's MeshGraphNet on DeepMind cylinder flow, with wake-physics diagnostics
-and reproducible, hash-verified results.
-
-**Two-minute explanation.** MeshGraphNet is a graph neural network that learns to
-advance a fluid simulation by one time step on an unstructured mesh. I used NVIDIA's
-PhysicsNeMo implementation on DeepMind's cylinder-flow data, where vortices shed
-behind a cylinder. The question was what limits long rollouts.
-
-First I varied the number of message-passing steps at a short training budget. Deeper
-models had lower one-step error, but every model stopped shedding within one or two
-periods, so depth was not the bottleneck at that budget. Then I fixed the depth and
-trained three seeds ten times longer on five times more data, saving checkpoints of the
-same run at three points. The longest training cut late-rollout error by about 80 % in
-every seed and on every test trajectory. Shedding survived 600 steps in up to half the
-cases, depending strongly on the seed. The intermediate checkpoint was the best for one
-seed and the worst for another, because the optimisation is noisy at batch size one.
-So one-step validation loss is not enough to pick a checkpoint among trained models.
-
-I treated the seed as the unit of replication, did not claim significance with three
-seeds, and checked every number by recomputing it from stored curves and reproducing
-the GPU rollouts on the CPU. The model and data pipeline are NVIDIA's. The
-experiments, diagnostics, statistics and tooling are mine.
-
-**Likely interview questions.**
-
-1. *Why is the one-step error a poor guide?* One-step error averages over the training
-   distribution. Rollouts feed predictions back, so small systematic biases, for example
-   an update that slightly damps oscillations, compound. Among trained checkpoints, the
-   Spearman correlation of one-step with late-rollout error was 0.43.
-2. *Why not report p-values?* With three seeds the seed level has 10 distinct
-   resamples. Any interval mostly restates the three values, so I report every seed and
-   count how many improve.
-3. *How do you know the GPU results are right?* Checkpoint hashes are stored with each
-   evaluation. Two test trajectories per checkpoint were re-run on the CPU and matched
-   the CUDA curves to about $10^{-6}$. Tests recompute the aggregates from raw curves.
-4. *What is the persistence baseline?* Holding the initial velocity fixed. A surrogate
-   that cannot beat it over a horizon is not useful there.
-5. *Is the model conserving energy?* It is not designed to. The measured energy ratio
-   at step 599 is 0.69–1.01 for the extended checkpoints, and I report that as observed
-   behaviour, not a conservation property.
-6. *What would you do next?* Repeat the budget study at two other depths, reduce
-   checkpoint noise with weight averaging, and select checkpoints by validation rollouts
-   on a larger validation set.
-7. *What is yours and what is NVIDIA's?* See the statement below.
-
-**Independent vs upstream.** The MeshGraphNet architecture (Pfaff et al., 2021) and its
+The MeshGraphNet architecture (Pfaff et al., 2021) and its
 PhysicsNeMo implementation, the dataset class, normalisation, noise, training example and
 rollout procedure are upstream work by NVIDIA and DeepMind. The cylinder-flow data are
 DeepMind's. This repository's own work is the experimental design of the depth and
@@ -121,9 +56,7 @@ training-budget studies, the single-device training engine with resumable immuta
 checkpoints, the evaluation metrics and wake diagnostics, the statistics, the validation-
 rollout selection analysis, the figures, the tests and audits, and the interpretation.
 
-## 4. Draft release notes, v1.0.0
-
-Not published. Tagging requires the author's approval.
+## 4. Release notes, v1.0.0
 
 > **v1.0.0: depth study and matched training-budget study**
 >
@@ -139,5 +72,6 @@ Not published. Tagging requires the author's approval.
 >
 > Main result: at fixed depth, ten times more updates reduced late-rollout velocity
 > error from 1.46 to 0.26 (seed mean) and restored shedding in 3 to 19 of 36 cases per
-> seed; the intermediate budget is seed-dependent. Weights are not in the repository;
-> see the Kaggle notebook outputs linked in the report.
+> seed; the intermediate budget is seed-dependent. The nine model snapshots and the final
+> training state of each seed are attached as release assets, with SHA-256 in
+> `SHA256SUMS` and `results/training_budget/checkpoint_manifest.json`.

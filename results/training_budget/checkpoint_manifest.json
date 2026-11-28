@@ -1,0 +1,91 @@
+{
+  "description": "SHA-256 of the training-budget checkpoints. Weights are not tracked in Git; each snapshot hash equals checkpoint_sha256 in its evaluation/eval_metrics.json.",
+  "copies": [
+    "GitHub release v1.0.0 assets (public): mp10_seed<S>_steps_<N>_budget_weights.pt, mp10_seed<S>_training_state_step_119600.pt",
+    "Kaggle notebook outputs (private): adebanjiadelowo/mgn-vortex-budget-t4-seed-0, -followup, -seed-2",
+    "author's local copy and an off-machine backup (not public)"
+  ],
+  "files": [
+    {
+      "path": "steps_011960/mp10_seed0/budget_weights.pt",
+      "bytes": 6429075,
+      "sha256": "d9e22b9046416b81bf06acc02c87e8d2f7205b59fea36bc3ab239c9ee47a0b4d",
+      "matches_eval_metrics": true,
+      "release_asset": "mp10_seed0_steps_011960_budget_weights.pt"
+    },
+    {
+      "path": "steps_011960/mp10_seed1/budget_weights.pt",
+      "bytes": 6429075,
+      "sha256": "506d5d3f7960947cec8b16aa8931bc28771937772a8916ff2b879f114c0bef56",
+      "matches_eval_metrics": true,
+      "release_asset": "mp10_seed1_steps_011960_budget_weights.pt"
+    },
+    {
+      "path": "steps_011960/mp10_seed2/budget_weights.pt",
+      "bytes": 6429075,
+      "sha256": "3c1a36c45982ceeeb1d0a66d83579a8906392a3903a19bc2de80a4566ed30556",
+      "matches_eval_metrics": true,
+      "release_asset": "mp10_seed2_steps_011960_budget_weights.pt"
+    },
+    {
+      "path": "steps_059800/mp10_seed0/budget_weights.pt",
+      "bytes": 6429075,
+      "sha256": "5fe3e148244c7d4325f934d8cc6f55df420b57f4c41a6642b2defb086c13d12a",
+      "matches_eval_metrics": true,
+      "release_asset": "mp10_seed0_steps_059800_budget_weights.pt"
+    },
+    {
+      "path": "steps_059800/mp10_seed1/budget_weights.pt",
+      "bytes": 6429075,
+      "sha256": "0a74a13a4f76ed723bf892ae5d2fc78a05c62db2014a26e8b7918f1cbc072cc6",
+      "matches_eval_metrics": true,
+      "release_asset": "mp10_seed1_steps_059800_budget_weights.pt"
+    },
+    {
+      "path": "steps_059800/mp10_seed2/budget_weights.pt",
+      "bytes": 6429075,
+      "sha256": "c2ae7d9ed2e866431d37119bf704fb6590b1db6f75bc35b4b9e47b11b843d99a",
+      "matches_eval_metrics": true,
+      "release_asset": "mp10_seed2_steps_059800_budget_weights.pt"
+    },
+    {
+      "path": "steps_119600/mp10_seed0/budget_weights.pt",
+      "bytes": 6429075,
+      "sha256": "25f03a2845e9a031121120d950ed0278a9bbac70d51c470ee619fb5af7535964",
+      "matches_eval_metrics": true,
+      "release_asset": "mp10_seed0_steps_119600_budget_weights.pt"
+    },
+    {
+      "path": "steps_119600/mp10_seed1/budget_weights.pt",
+      "bytes": 6429075,
+      "sha256": "6ceaeab5ada2de38c6653a354c3333021ad8ff1dcde267a2be24b88cc942daf1",
+      "matches_eval_metrics": true,
+      "release_asset": "mp10_seed1_steps_119600_budget_weights.pt"
+    },
+    {
+      "path": "steps_119600/mp10_seed2/budget_weights.pt",
+      "bytes": 6429075,
+      "sha256": "6c6ef1911dc0f1f5df30a890cbb20ebeb1fa68be7cc0b2f2484376a1341319d6",
+      "matches_eval_metrics": true,
+      "release_asset": "mp10_seed2_steps_119600_budget_weights.pt"
+    },
+    {
+      "path": "training_state/mp10_seed0/step_119600.pt",
+      "bytes": 19315977,
+      "sha256": "ff6d3c1930343e68302844fc39983248c785d2abd06da1ca9dfad76c3b20d396",
+      "release_asset": "mp10_seed0_training_state_step_119600.pt"
+    },
+    {
+      "path": "training_state/mp10_seed1/step_119600.pt",
+      "bytes": 19315977,
+      "sha256": "b62d3185a6bc19ffefe7c3a3e0c25ab8afc06a942690e4f4df95d96dcfa69adb",
+      "release_asset": "mp10_seed1_training_state_step_119600.pt"
+    },
+    {
+      "path": "training_state/mp10_seed2/step_119600.pt",
+      "bytes": 19315977,
+      "sha256": "0924c87e66e976ad6485ad3392449d211fcc24cbb9d287ba4c630ccc63f7852a",
+      "release_asset": "mp10_seed2_training_state_step_119600.pt"
+    }
+  ]
+}

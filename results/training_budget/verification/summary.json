@@ -1,0 +1,89 @@
+{
+  "checkpoints": 9,
+  "max_rel_curve_difference_to_tracked": 0.0,
+  "max_difference_to_stored_cuda_test_curves": 3.189922258117761e-06,
+  "all_counts_identical": true,
+  "rows": [
+    {
+      "checkpoint": "steps_011960_mp10_seed0",
+      "sha256": "d9e22b9046416b81bf06acc02c87e8d2f7205b59fea36bc3ab239c9ee47a0b4d",
+      "max_rel_curve_difference_to_tracked": 0.0,
+      "max_abs_summary_difference_to_tracked": 0,
+      "shedding_and_nonfinite_counts_identical": true,
+      "max_difference_to_stored_cuda_test_curves": 1.2417099068962045e-06,
+      "rerun_seconds": 1776.7408445
+    },
+    {
+      "checkpoint": "steps_011960_mp10_seed1",
+      "sha256": "506d5d3f7960947cec8b16aa8931bc28771937772a8916ff2b879f114c0bef56",
+      "max_rel_curve_difference_to_tracked": 0.0,
+      "max_abs_summary_difference_to_tracked": 0,
+      "shedding_and_nonfinite_counts_identical": true,
+      "max_difference_to_stored_cuda_test_curves": 3.189922258117761e-06,
+      "rerun_seconds": 1786.5876606670008
+    },
+    {
+      "checkpoint": "steps_011960_mp10_seed2",
+      "sha256": "3c1a36c45982ceeeb1d0a66d83579a8906392a3903a19bc2de80a4566ed30556",
+      "max_rel_curve_difference_to_tracked": 0.0,
+      "max_abs_summary_difference_to_tracked": 0,
+      "shedding_and_nonfinite_counts_identical": true,
+      "max_difference_to_stored_cuda_test_curves": 1.1953450891333262e-06,
+      "rerun_seconds": 1764.0033332500007
+    },
+    {
+      "checkpoint": "steps_059800_mp10_seed0",
+      "sha256": "5fe3e148244c7d4325f934d8cc6f55df420b57f4c41a6642b2defb086c13d12a",
+      "max_rel_curve_difference_to_tracked": 0.0,
+      "max_abs_summary_difference_to_tracked": 0,
+      "shedding_and_nonfinite_counts_identical": true,
+      "max_difference_to_stored_cuda_test_curves": 6.585240700518469e-07,
+      "rerun_seconds": 1670.123529417
+    },
+    {
+      "checkpoint": "steps_059800_mp10_seed1",
+      "sha256": "0a74a13a4f76ed723bf892ae5d2fc78a05c62db2014a26e8b7918f1cbc072cc6",
+      "max_rel_curve_difference_to_tracked": 0.0,
+      "max_abs_summary_difference_to_tracked": 0,
+      "shedding_and_nonfinite_counts_identical": true,
+      "max_difference_to_stored_cuda_test_curves": 4.000706163576062e-07,
+      "rerun_seconds": 1671.334443624999
+    },
+    {
+      "checkpoint": "steps_059800_mp10_seed2",
+      "sha256": "c2ae7d9ed2e866431d37119bf704fb6590b1db6f75bc35b4b9e47b11b843d99a",
+      "max_rel_curve_difference_to_tracked": 0.0,
+      "max_abs_summary_difference_to_tracked": 0,
+      "shedding_and_nonfinite_counts_identical": true,
+      "max_difference_to_stored_cuda_test_curves": 1.7349820433665286e-06,
+      "rerun_seconds": 1668.5925784579995
+    },
+    {
+      "checkpoint": "steps_119600_mp10_seed0",
+      "sha256": "25f03a2845e9a031121120d950ed0278a9bbac70d51c470ee619fb5af7535964",
+      "max_rel_curve_difference_to_tracked": 0.0,
+      "max_abs_summary_difference_to_tracked": 0,
+      "shedding_and_nonfinite_counts_identical": true,
+      "max_difference_to_stored_cuda_test_curves": 1.4509374660631735e-06,
+      "rerun_seconds": 1522.8127759999988
+    },
+    {
+      "checkpoint": "steps_119600_mp10_seed1",
+      "sha256": "6ceaeab5ada2de38c6653a354c3333021ad8ff1dcde267a2be24b88cc942daf1",
+      "max_rel_curve_difference_to_tracked": 0.0,
+      "max_abs_summary_difference_to_tracked": 0,
+      "shedding_and_nonfinite_counts_identical": true,
+      "max_difference_to_stored_cuda_test_curves": 8.640065778386941e-07,
+      "rerun_seconds": 1510.8555177500002
+    },
+    {
+      "checkpoint": "steps_119600_mp10_seed2",
+      "sha256": "6c6ef1911dc0f1f5df30a890cbb20ebeb1fa68be7cc0b2f2484376a1341319d6",
+      "max_rel_curve_difference_to_tracked": 0.0,
+      "max_abs_summary_difference_to_tracked": 0,
+      "shedding_and_nonfinite_counts_identical": true,
+      "max_difference_to_stored_cuda_test_curves": 6.369419294771639e-07,
+      "rerun_seconds": 1537.7446915
+    }
+  ]
+}
